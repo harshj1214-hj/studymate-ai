@@ -20,20 +20,28 @@ Students often manage multiple subjects, assignments, examinations and deadlines
 |---|---|
 | Frontend | React.js |
 | Styling | Tailwind CSS |
-| Backend | Node.js and Express.js |
+| Backend | Python and FastAPI |
 | Database | MongoDB |
 | Authentication | JSON Web Token (JWT) |
 | AI Integration | Gemini API |
+| File Storage | Google Drive |
 | Deployment | Render |
 
 ## Project Structure
 
-The project is planned to use the following structure:
-
 ```text
 studymate-ai/
-├── frontend/       # React.js user interface
-├── backend/        # Node.js and Express.js API
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── assets/
+│   ├── package.json
+│   └── README.md
+├── backend/
+│   └── README.md
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
@@ -44,13 +52,12 @@ Additional folders and files may be added as development progresses.
 
 ### Prerequisites
 
-Install the following before starting development:
-
 - Node.js (LTS version recommended)
-- npm (included with Node.js)
+- npm
+- Python (3.11 or later recommended)
 - Git
 
-### Setup
+### Repository Setup
 
 1. Clone the repository:
 
@@ -64,27 +71,47 @@ Install the following before starting development:
    cd studymate-ai
    ```
 
-3. Install dependencies separately after the frontend and backend have been created:
+### Frontend Setup
+
+1. Navigate to the frontend folder:
 
    ```bash
    cd frontend
-   npm install
    ```
+
+2. Install dependencies:
 
    ```bash
-   cd ../backend
    npm install
    ```
 
-4. Add the required environment variables in local `.env` files. Do not commit API keys, database credentials or JWT secrets. Use `.env.example` files to document the variable names without including real secret values.
+3. Start the development server:
 
-5. Start the frontend and backend using the scripts defined in their respective `package.json` files.
+   ```bash
+   npm run dev
+   ```
 
-> **Current status:** Project brief prepared. Repository and application setup are in progress. The commands above are the planned setup steps and will work once the corresponding frontend and backend projects have been created.
+4. To create a production build:
+
+   ```bash
+   npm run build
+   ```
+
+### Backend Setup
+
+The backend will be developed using Python and FastAPI. Backend installation and execution instructions will be added when backend development begins.
 
 ## Environment Variables
 
-The application may require environment variables for database access, authentication and the Gemini API. Add the actual variable names to `.env.example` files when the backend configuration is implemented. Keep real values in local `.env` files only.
+The frontend currently uses:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Additional backend environment variables will be documented as backend integration progresses.
+
+Never commit actual API keys, database credentials, JWT secrets or other sensitive information. Keep real values in local `.env` files.
 
 ## Deployment Plan
 
@@ -93,7 +120,7 @@ The planned deployment platform is Render:
 - Frontend: Render Static Site
 - Backend: Render Web Service
 
-Deployment settings will be added after the application is developed and tested.
+Deployment settings will be added after application development and testing.
 
 ## Project Goal
 
@@ -104,4 +131,3 @@ The goal of StudyMate AI is to make academic planning more organised and provide
 **Harsh Jain**
 
 GitHub: [harshj1214-hj](https://github.com/harshj1214-hj)
-
